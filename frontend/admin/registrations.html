@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Registrations | Smart Events</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body class="admin-app">
+  <div class="auth-gate" id="adminAuthGate">Checking admin access…</div>
+  <aside class="admin-sidebar">
+    <a class="admin-brand" href="dashboard.html">
+      <span class="admin-brand-mark">S</span>
+      <span><strong>Smart Events</strong><small>Admin</small></span>
+    </a>
+    <div class="admin-side-user">
+      <div class="admin-side-avatar" id="adminAvatar">A</div>
+      <div><strong id="adminName">Administrator</strong><small id="adminEmail"></small></div>
+    </div>
+    <nav class="admin-nav" aria-label="Admin">
+      <a href="dashboard.html"><span class="nav-ico">▣</span> Dashboard</a>
+      <a href="events.html"><span class="nav-ico">📅</span> Events</a>
+      <a href="create-event.html"><span class="nav-ico">＋</span> Create Event</a>
+      <a href="categories.html"><span class="nav-ico">✦</span> Categories</a>
+      <a class="active" href="registrations.html"><span class="nav-ico">🎟️</span> Registrations</a>
+      <a href="users.html"><span class="nav-ico">👤</span> Users</a>
+      <button class="admin-logout" type="button" data-logout><span class="nav-ico">↩</span> Logout</button>
+    </nav>
+  </aside>
+  <div class="admin-workspace">
+    <header class="admin-topbar">
+      <div>
+        <h1>Registrations</h1>
+        <p>View attendees and update registration status</p>
+      </div>
+    </header>
+    <main class="admin-main">
+      <div class="admin-alert" id="registrationsAlert" role="alert"></div>
+      <article class="admin-panel">
+        <div class="admin-panel-head"><h2>All registrations</h2></div>
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>Attendee</th>
+              <th>Event</th>
+              <th>Registered</th>
+              <th>Status</th>
+              <th>Update</th>
+            </tr>
+          </thead>
+          <tbody id="registrationsTableBody"></tbody>
+        </table>
+      </article>
+    </main>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../js/supabase-config.js"></script>
+  <script src="../js/supabase-client.js"></script>
+  <script src="../js/event-ui.js"></script>
+  <script src="../js/admin-ui.js"></script>
+  <script src="../js/admin-api.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/admin-shell.js"></script>
+  <script src="../js/pages/admin-registrations.js"></script>
+</body>
+</html>

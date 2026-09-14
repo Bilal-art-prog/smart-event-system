@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Explore event categories on Smart Events - Technology, Business, Education, Sports, Entertainment, Workshops, Conferences, and Networking.">
+  <title>Event Categories | Smart Events</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="categories-page">
+  <div class="page-glow page-glow-one"></div>
+  <div class="page-glow page-glow-two"></div>
+
+  <!-- Main Navigation Bar -->
+  <header class="navbar">
+    <a class="brand" href="index.html" aria-label="Smart Events home">
+      <span class="brand-mark">S</span>
+      <span>Smart<span>Events</span></span>
+    </a>
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="events.html">Events</a>
+      <a href="categories.html" class="active">Categories</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="login.html">Login</a>
+      <a class="nav-button" href="register.html">Get Started <span>→</span></a>
+    </nav>
+    <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false">☰</button>
+  </header>
+
+  <main class="home-container">
+    <!-- Page Intro Header -->
+    <section class="page-intro-header reveal">
+      <span class="eyebrow"><span class="eyebrow-dot"></span> Curated Discovery</span>
+      <h1>Explore Event <span>Categories</span></h1>
+      <p class="lead">
+        Find experiences tailored to your passions. Whether you are scaling an enterprise, mastering emerging tech, or catching live performances, browse through our eight primary event categories.
+      </p>
+    </section>
+
+    <!-- Quick Overview Stats Ribbon -->
+    <div class="categories-ribbon reveal">
+      <div class="ribbon-item">
+        <div class="ribbon-icon">✦</div>
+        <div>
+          <strong id="ribbon-category-count">— Categories</strong>
+          <small>Curated collections</small>
+        </div>
+      </div>
+      <div class="ribbon-item">
+        <div class="ribbon-icon">⚡</div>
+        <div>
+          <strong id="ribbon-events-count">— Events</strong>
+          <small>Live &amp; upcoming</small>
+        </div>
+      </div>
+      <div class="ribbon-item">
+        <div class="ribbon-icon">👥</div>
+        <div>
+          <strong>12,000+</strong>
+          <small>Active attendees</small>
+        </div>
+      </div>
+      <div class="ribbon-item">
+        <div class="ribbon-icon">📍</div>
+        <div>
+          <strong>15+ Cities</strong>
+          <small>Nationwide venues</small>
+        </div>
+      </div>
+    </div>
+
+    <!-- Categories grid — populated from Supabase -->
+    <section class="categories-full-grid" id="categories-list" aria-live="polite">
+    </section>
+
+    <!-- Category Spotlight Banner -->
+    <section class="cta-section reveal">
+      <div class="cta-inner">
+        <div>
+          <span class="section-kicker">ORGANIZERS &amp; HOSTS</span>
+          <h2>Organizing an event in <span>any of these fields?</span></h2>
+          <p>List your event on Smart Events in minutes, reach verified attendees, and manage tickets seamlessly.</p>
+        </div>
+        <a class="button button-light" href="register.html">Host an Event <span>↗</span></a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Site Footer -->
+  <footer class="footer">
+    <div class="home-container footer-main">
+      <div class="footer-brand">
+        <a class="brand" href="index.html">
+          <span class="brand-mark">S</span>
+          <span>Smart<span>Events</span></span>
+        </a>
+        <p>Discover experiences.<br>Make moments matter.</p>
+      </div>
+      <div class="footer-links">
+        <div>
+          <h4>Explore</h4>
+          <a href="events.html">All Events</a>
+          <a href="categories.html">Categories</a>
+          <a href="about.html">About Us</a>
+        </div>
+        <div>
+          <h4>Support</h4>
+          <a href="contact.html">Contact</a>
+          <a href="login.html">Login</a>
+          <a href="register.html">Register</a>
+        </div>
+        <div>
+          <h4>Follow</h4>
+          <a href="#">Instagram</a>
+          <a href="#">Facebook</a>
+          <a href="#">LinkedIn</a>
+        </div>
+      </div>
+    </div>
+    <div class="home-container footer-bottom">
+      <span>© 2026 Smart Event Management System</span>
+      <span>Built for better experiences.</span>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/supabase-config.js"></script>
+  <script src="js/supabase-client.js"></script>
+  <script src="js/events-api.js"></script>
+  <script src="js/event-ui.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/pages/categories-page.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Manage your Smart Events registrations.">
+  <title>My Registrations | Smart Events</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/dashboard.css">
+</head>
+<body class="dashboard-page">
+  <div class="page-glow page-glow-one"></div>
+  <div class="page-glow page-glow-two"></div>
+
+  <header class="navbar">
+    <a class="brand" href="../index.html" aria-label="Smart Events home">
+      <span class="brand-mark">S</span>
+      <span>Smart<span>Events</span></span>
+    </a>
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="../index.html">Home</a>
+      <a href="../events.html">Events</a>
+      <a href="../categories.html">Categories</a>
+      <a href="../about.html">About</a>
+      <a href="../contact.html">Contact</a>
+      <a href="dashboard.html" class="active">Dashboard</a>
+      <a class="nav-button" href="#" data-logout>Sign Out</a>
+    </nav>
+    <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false">☰</button>
+  </header>
+
+  <main class="home-container">
+    <div class="auth-gate">Checking your session…</div>
+    <div class="dashboard-shell">
+      <aside class="dash-sidebar">
+        <div class="dash-side-user">
+          <div class="dash-side-avatar" id="shellAvatar">U</div>
+          <div>
+            <strong id="shellUserName">Loading…</strong>
+            <small id="shellUserEmail"></small>
+          </div>
+        </div>
+        <nav class="dash-side-nav" aria-label="Dashboard">
+          <a href="dashboard.html">Overview</a>
+          <a class="active" href="registrations.html">My Registrations</a>
+          <a href="profile.html">Profile</a>
+          <a href="../events.html">Browse Events</a>
+          <button type="button" data-logout>Sign Out</button>
+        </nav>
+      </aside>
+
+      <div class="dash-main">
+        <section class="page-intro-header" style="text-align:left;max-width:none;padding:10px 0 0;">
+          <span class="eyebrow"><span class="eyebrow-dot"></span> My Registrations</span>
+          <h1>Your event <span>passes</span></h1>
+          <p class="lead">Review event, date, location, and status. Cancel a registration if your plans change.</p>
+          <p class="form-helper" id="registrationsCountLabel" style="margin-top:8px;"></p>
+        </section>
+
+        <div id="registrationsEmpty" hidden></div>
+        <div class="reg-table-wrap" id="regTableWrap">
+          <table class="reg-table">
+            <thead>
+              <tr>
+                <th>Event</th>
+                <th>Date</th>
+                <th>Location</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="registrationsTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="home-container footer-bottom">
+      <span>© 2026 Smart Event Management System</span>
+      <span>User dashboard</span>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../js/supabase-config.js"></script>
+  <script src="../js/supabase-client.js"></script>
+  <script src="../js/events-api.js"></script>
+  <script src="../js/event-ui.js"></script>
+  <script src="../js/registrations-api.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/dashboard-shell.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/pages/dashboard-registrations.js"></script>
+</body>
+</html>

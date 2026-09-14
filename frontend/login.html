@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Sign in to your Smart Events account to manage registrations, tickets, and saved events.">
+  <title>Login | Smart Events</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .auth-page { position: relative; }
+    .auth-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: calc(100vh - 82px);
+      align-items: stretch;
+    }
+    .auth-visual {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 60px 56px;
+      overflow: hidden;
+      border-right: 1px solid var(--line);
+      background:
+        radial-gradient(circle at 85% 15%, rgba(34, 211, 238, 0.18) 0%, transparent 42%),
+        radial-gradient(circle at 10% 80%, rgba(139, 92, 246, 0.22) 0%, transparent 45%),
+        rgba(16, 18, 26, 0.55);
+    }
+    .auth-visual::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
+      background-size: 48px 48px;
+      pointer-events: none;
+    }
+    .auth-visual-content { position: relative; z-index: 1; max-width: 440px; }
+    .auth-visual h2 {
+      margin: 18px 0 14px;
+      font: 700 clamp(2rem, 3.5vw, 2.75rem) / 1.1 'Space Grotesk', sans-serif;
+      letter-spacing: -0.04em;
+    }
+    .auth-visual h2 span {
+      background: linear-gradient(100deg, #c4b5fd 5%, #67e8f9 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .auth-visual > .auth-visual-content > p {
+      color: var(--muted);
+      font-size: 0.95rem;
+      line-height: 1.75;
+      margin-bottom: 32px;
+    }
+    .auth-perks { list-style: none; display: flex; flex-direction: column; gap: 14px; }
+    .auth-perks li {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.84rem;
+      color: #c2c5d1;
+    }
+    .auth-perk-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      background: rgba(139, 92, 246, 0.12);
+      border: 1px solid rgba(167, 139, 250, 0.22);
+      color: #c4b5fd;
+      display: grid;
+      place-items: center;
+      font-size: 0.85rem;
+      flex-shrink: 0;
+    }
+    .auth-form-section {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 48px 32px;
+    }
+    .auth-card {
+      width: min(440px, 100%);
+      padding: 40px 36px;
+      border: 1px solid rgba(167, 139, 250, 0.22);
+      border-radius: 24px;
+      background: rgba(16, 18, 26, 0.82);
+      backdrop-filter: blur(20px);
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.4);
+    }
+    .auth-card-header { margin-bottom: 28px; }
+    .auth-card-header h1 {
+      font: 700 1.75rem 'Space Grotesk', sans-serif;
+      letter-spacing: -0.03em;
+      margin: 10px 0 6px;
+    }
+    .auth-card-header p { color: var(--muted); font-size: 0.86rem; }
+    .password-field-wrap { position: relative; }
+    .password-field-wrap .form-input { padding-right: 48px; }
+    .password-toggle {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 34px;
+      height: 34px;
+      border: none;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.04);
+      color: #9da1ad;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: color 0.2s ease, background 0.2s ease;
+    }
+    .password-toggle:hover { color: #fff; background: rgba(139, 92, 246, 0.15); }
+    .auth-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 4px 0 24px;
+      flex-wrap: wrap;
+    }
+    .auth-checkbox-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.82rem;
+      color: #b0b4c0;
+      cursor: pointer;
+      user-select: none;
+    }
+    .auth-checkbox-label input {
+      width: 17px;
+      height: 17px;
+      accent-color: #8b5cf6;
+      cursor: pointer;
+    }
+    .auth-link {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #c4b5fd;
+      transition: color 0.2s ease;
+    }
+    .auth-link:hover { color: #fff; }
+    .auth-submit {
+      width: 100%;
+      min-height: 52px;
+      border: none;
+      cursor: pointer;
+      position: relative;
+    }
+    .auth-submit:disabled {
+      opacity: 0.72;
+      cursor: not-allowed;
+      transform: none !important;
+    }
+    .auth-submit .btn-spinner {
+      display: none;
+      width: 18px;
+      height: 18px;
+      border: 2px solid rgba(255, 255, 255, 0.35);
+      border-top-color: #fff;
+      border-radius: 50%;
+      animation: authSpin 0.7s linear infinite;
+    }
+    .auth-submit.is-loading .btn-label { opacity: 0; }
+    .auth-submit.is-loading .btn-spinner { display: block; position: absolute; }
+    @keyframes authSpin { to { transform: rotate(360deg); } }
+    .form-alert {
+      display: none;
+      padding: 14px 16px;
+      border-radius: 12px;
+      font-size: 0.82rem;
+      line-height: 1.5;
+      margin-bottom: 20px;
+    }
+    .form-alert.active { display: block; }
+    .form-alert-error {
+      background: rgba(248, 113, 113, 0.1);
+      border: 1px solid rgba(248, 113, 113, 0.35);
+      color: #fecaca;
+    }
+    .form-alert-success {
+      background: rgba(99, 230, 190, 0.1);
+      border: 1px solid rgba(99, 230, 190, 0.35);
+      color: #baf3e1;
+    }
+    .auth-switch {
+      margin-top: 24px;
+      padding-top: 22px;
+      border-top: 1px solid var(--line);
+      text-align: center;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+    .auth-switch a { color: #c4b5fd; font-weight: 600; margin-left: 4px; }
+    .auth-switch a:hover { color: #fff; }
+    @media (max-width: 900px) {
+      .auth-layout { grid-template-columns: 1fr; min-height: auto; }
+      .auth-visual { display: none; }
+      .auth-form-section { padding: 40px 0 80px; }
+      .auth-card { padding: 32px 24px; }
+    }
+    @media (max-width: 700px) {
+      .auth-form-section { padding-bottom: 60px; }
+    }
+  </style>
+</head>
+<body class="auth-page">
+  <div class="page-glow page-glow-one"></div>
+  <div class="page-glow page-glow-two"></div>
+
+  <header class="navbar">
+    <a class="brand" href="index.html" aria-label="Smart Events home">
+      <span class="brand-mark">S</span>
+      <span>Smart<span>Events</span></span>
+    </a>
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="events.html">Events</a>
+      <a href="categories.html">Categories</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="login.html" class="active">Login</a>
+      <a class="nav-button" href="register.html">Get Started <span>→</span></a>
+    </nav>
+    <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false">☰</button>
+  </header>
+
+  <main class="home-container auth-layout">
+    <aside class="auth-visual" aria-hidden="true">
+      <div class="auth-visual-content">
+        <span class="eyebrow"><span class="eyebrow-dot"></span> Welcome Back</span>
+        <h2>Your events, <span>one login away.</span></h2>
+        <p>Access your tickets, manage registrations, and pick up right where you left off.</p>
+        <ul class="auth-perks">
+          <li><span class="auth-perk-icon">✓</span> Instant access to registered events</li>
+          <li><span class="auth-perk-icon">◷</span> Real-time schedule updates</li>
+          <li><span class="auth-perk-icon">♡</span> Saved events synced across devices</li>
+        </ul>
+      </div>
+    </aside>
+
+    <section class="auth-form-section">
+      <div class="auth-card">
+        <div class="auth-card-header">
+          <span class="eyebrow"><span class="eyebrow-dot"></span> Sign In</span>
+          <h1>Login to your account</h1>
+          <p>Enter your credentials to continue.</p>
+        </div>
+
+        <div class="form-alert form-alert-error" id="formAlert" role="alert" aria-live="polite"></div>
+
+        <!-- Supabase: wire to supabase.auth.signInWithPassword({ email, password }) -->
+        <form id="loginForm" novalidate data-auth-action="sign-in">
+          <div class="form-group">
+            <label class="form-label" for="loginEmail">
+              Email <span class="req" aria-hidden="true">*</span>
+            </label>
+            <input
+              class="form-input"
+              type="email"
+              id="loginEmail"
+              name="email"
+              placeholder="you@example.com"
+              autocomplete="email"
+              required
+              aria-describedby="loginEmailError"
+            >
+            <div class="field-error" id="loginEmailError">Please enter a valid email address.</div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="loginPassword">
+              Password <span class="req" aria-hidden="true">*</span>
+            </label>
+            <div class="password-field-wrap">
+              <input
+                class="form-input"
+                type="password"
+                id="loginPassword"
+                name="password"
+                placeholder="Enter your password"
+                autocomplete="current-password"
+                required
+                minlength="8"
+                aria-describedby="loginPasswordError"
+              >
+              <button
+                class="password-toggle"
+                type="button"
+                id="toggleLoginPassword"
+                aria-label="Show password"
+                aria-pressed="false"
+              >
+                <span aria-hidden="true">👁</span>
+              </button>
+            </div>
+            <div class="field-error" id="loginPasswordError">Password must be at least 8 characters.</div>
+          </div>
+
+          <div class="auth-row">
+            <label class="auth-checkbox-label" for="rememberMe">
+              <input type="checkbox" id="rememberMe" name="remember">
+              Remember me
+            </label>
+            <a class="auth-link" href="#" id="forgotPasswordLink">Forgot password?</a>
+          </div>
+
+          <button class="button button-primary auth-submit" type="submit" id="loginSubmitBtn">
+            <span class="btn-label">Login</span>
+            <span class="btn-spinner" aria-hidden="true"></span>
+          </button>
+        </form>
+
+        <p class="auth-switch">
+          Don't have an account?<a href="register.html">Create one</a>
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="home-container footer-bottom">
+      <p>&copy; 2026 Smart Event Management System. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/supabase-config.js"></script>
+  <script src="js/supabase-client.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      const form = document.getElementById('loginForm');
+      const emailInput = document.getElementById('loginEmail');
+      const passwordInput = document.getElementById('loginPassword');
+      const rememberCheckbox = document.getElementById('rememberMe');
+      const submitBtn = document.getElementById('loginSubmitBtn');
+      const formAlert = document.getElementById('formAlert');
+      const toggleBtn = document.getElementById('toggleLoginPassword');
+      const forgotLink = document.getElementById('forgotPasswordLink');
+
+      const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+      // Auto-redirect to dashboard if already authenticated
+      if (typeof SmartEventsAuth !== 'undefined') {
+        SmartEventsAuth.redirectIfAuthenticated('dashboard/dashboard.html');
+      }
+
+      function showFieldError(input, errorEl, message) {
+        input.classList.add('is-invalid');
+        input.classList.remove('is-valid');
+        errorEl.textContent = message;
+        errorEl.classList.add('active');
+      }
+
+      function clearFieldError(input, errorEl) {
+        input.classList.remove('is-invalid');
+        errorEl.classList.remove('active');
+      }
+
+      function markValid(input) {
+        input.classList.remove('is-invalid');
+        input.classList.add('is-valid');
+      }
+
+      function showFormAlert(message, type) {
+        formAlert.textContent = message;
+        formAlert.classList.remove('form-alert-error', 'form-alert-success');
+        formAlert.classList.add(type === 'success' ? 'form-alert-success' : 'form-alert-error');
+        formAlert.classList.add('active');
+      }
+
+      function hideFormAlert() {
+        formAlert.textContent = '';
+        formAlert.classList.remove('active', 'form-alert-error', 'form-alert-success');
+      }
+
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('registered') === '1') {
+        showFormAlert('Account created successfully! Please sign in with your credentials.', 'success');
+      } else if (params.get('logged_out') === '1') {
+        showFormAlert('You have been signed out successfully.', 'success');
+      } else if (params.get('session_expired') === '1') {
+        showFormAlert('Your session has expired. Please sign in to continue.', 'error');
+      }
+
+      function validateEmail() {
+        const value = emailInput.value.trim();
+        const errorEl = document.getElementById('loginEmailError');
+        if (!value) {
+          showFieldError(emailInput, errorEl, 'Email is required.');
+          return false;
+        }
+        if (!EMAIL_REGEX.test(value)) {
+          showFieldError(emailInput, errorEl, 'Please enter a valid email address.');
+          return false;
+        }
+        clearFieldError(emailInput, errorEl);
+        markValid(emailInput);
+        return true;
+      }
+
+      function validatePassword() {
+        const value = passwordInput.value;
+        const errorEl = document.getElementById('loginPasswordError');
+        if (!value) {
+          showFieldError(passwordInput, errorEl, 'Password is required.');
+          return false;
+        }
+        if (value.length < 8) {
+          showFieldError(passwordInput, errorEl, 'Password must be at least 8 characters.');
+          return false;
+        }
+        clearFieldError(passwordInput, errorEl);
+        markValid(passwordInput);
+        return true;
+      }
+
+      function setLoading(isLoading) {
+        submitBtn.disabled = isLoading;
+        submitBtn.classList.toggle('is-loading', isLoading);
+        submitBtn.setAttribute('aria-busy', isLoading ? 'true' : 'false');
+      }
+
+      toggleBtn.addEventListener('click', function () {
+        const isPassword = passwordInput.type === 'password';
+        passwordInput.type = isPassword ? 'text' : 'password';
+        toggleBtn.setAttribute('aria-label', isPassword ? 'Hide password' : 'Show password');
+        toggleBtn.setAttribute('aria-pressed', isPassword ? 'true' : 'false');
+      });
+
+      emailInput.addEventListener('blur', validateEmail);
+      emailInput.addEventListener('input', function () {
+        if (emailInput.classList.contains('is-invalid')) validateEmail();
+        hideFormAlert();
+      });
+
+      passwordInput.addEventListener('blur', validatePassword);
+      passwordInput.addEventListener('input', function () {
+        if (passwordInput.classList.contains('is-invalid')) validatePassword();
+        hideFormAlert();
+      });
+
+      forgotLink.addEventListener('click', async function (event) {
+        event.preventDefault();
+        hideFormAlert();
+        const email = emailInput.value.trim();
+        if (!email || !EMAIL_REGEX.test(email)) {
+          showFormAlert('Please enter your valid email address above to receive a password reset link.');
+          emailInput.focus();
+          return;
+        }
+
+        try {
+          if (!SmartEventsAuth.isConfigured()) {
+            showFormAlert('Supabase is not configured yet. Please set your credentials in supabase-config.js.');
+            return;
+          }
+          const { error } = await SmartEventsDB.getClient().auth.resetPasswordForEmail(email, {
+            redirectTo: window.location.origin + '/login.html'
+          });
+          if (error) {
+            showFormAlert(error.message, 'error');
+          } else {
+            showFormAlert('Password reset instructions have been sent to ' + email, 'success');
+          }
+        } catch (err) {
+          showFormAlert('Could not send reset email. Please try again later.');
+        }
+      });
+
+      form.addEventListener('submit', async function (event) {
+        event.preventDefault();
+        hideFormAlert();
+
+        const isEmailValid = validateEmail();
+        const isPasswordValid = validatePassword();
+        if (!isEmailValid || !isPasswordValid) {
+          showFormAlert('Please fix the errors below before continuing.');
+          return;
+        }
+
+        const credentials = {
+          email: emailInput.value.trim(),
+          password: passwordInput.value,
+          remember: rememberCheckbox.checked
+        };
+
+        setLoading(true);
+
+        try {
+          const result = await SmartEventsAuth.signIn(credentials);
+
+          if (!result.success) {
+            showFormAlert(result.message || 'Invalid email or password. Please try again.');
+            passwordInput.classList.add('is-invalid');
+            return;
+          }
+
+          showFormAlert('Login successful! Taking you to your dashboard…', 'success');
+
+          // Check for redirect parameter or default to dashboard
+          const rawRedirect = params.get('redirect') || 'dashboard/dashboard.html';
+          const redirectTarget = SmartEventsAuth.normalizeDashboardRedirect(rawRedirect);
+          setTimeout(function () {
+            window.location.href = redirectTarget;
+          }, 800);
+        } catch (err) {
+          showFormAlert('Something went wrong during login. Please try again.');
+          console.error('[Login Error]', err);
+        } finally {
+          setLoading(false);
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

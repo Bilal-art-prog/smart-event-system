@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Discover upcoming events on Smart Events — browse by category and find your next experience.">
+  <title>Events | Smart Events</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="events-page">
+  <div class="page-glow page-glow-one"></div>
+  <div class="page-glow page-glow-two"></div>
+
+  <header class="navbar">
+    <a class="brand" href="index.html" aria-label="Smart Events home">
+      <span class="brand-mark">S</span>
+      <span>Smart<span>Events</span></span>
+    </a>
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="events.html" class="active">Events</a>
+      <a href="categories.html">Categories</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="login.html">Login</a>
+      <a class="nav-button" href="register.html">Get Started <span>→</span></a>
+    </nav>
+    <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false">☰</button>
+  </header>
+
+  <main class="home-container">
+    <section class="page-intro-header reveal">
+      <span class="eyebrow"><span class="eyebrow-dot"></span> Live from Supabase</span>
+      <h1 id="events-heading">Discover Upcoming Events</h1>
+      <p class="lead" id="events-subheading">Browse events and find something worth attending.</p>
+    </section>
+
+    <div class="events-toolbar reveal" style="display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;margin-bottom:32px;background:rgba(255,255,255,0.03);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,0.08);padding:16px 24px;border-radius:16px;">
+      <div style="flex:1 1 280px;display:flex;align-items:center;position:relative;">
+        <input type="text" id="events-search-input" class="form-input" placeholder="Search events by title, location..." aria-label="Search events" style="width:100%;padding-left:38px;">
+        <span style="position:absolute;left:12px;opacity:0.6;font-size:0.95rem;pointer-events:none;">🔍</span>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;">
+        <div>
+          <select class="form-select events-filter-select" id="category-filter" aria-label="Filter events by category" style="min-width:160px;">
+            <option value="">All Categories</option>
+          </select>
+        </div>
+        <div>
+          <select class="form-select" id="sort-filter" aria-label="Sort events" style="min-width:160px;">
+            <option value="upcoming">Sort: Upcoming</option>
+            <option value="newest">Sort: Newest</option>
+            <option value="price_asc">Price: Low to High</option>
+            <option value="price_desc">Price: High to Low</option>
+          </select>
+        </div>
+        <button type="button" id="clear-filters-btn" class="button button-ghost" style="display:none;padding:8px 14px;font-size:0.85rem;">Clear Filters</button>
+      </div>
+    </div>
+
+    <section class="section events-list-section">
+      <div class="event-grid" id="events-grid" aria-live="polite">
+        <!-- Populated by js/pages/events-page.js -->
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="home-container footer-main">
+      <div class="footer-brand">
+        <a class="brand" href="index.html">
+          <span class="brand-mark">S</span>
+          <span>Smart<span>Events</span></span>
+        </a>
+        <p>Discover experiences.<br>Make moments matter.</p>
+      </div>
+      <div class="footer-links">
+        <div>
+          <h4>Explore</h4>
+          <a href="events.html">All Events</a>
+          <a href="categories.html">Categories</a>
+          <a href="about.html">About Us</a>
+        </div>
+        <div>
+          <h4>Support</h4>
+          <a href="contact.html">Contact</a>
+          <a href="login.html">Login</a>
+          <a href="register.html">Register</a>
+        </div>
+        <div>
+          <h4>Follow</h4>
+          <a href="#">Instagram</a>
+          <a href="#">Facebook</a>
+          <a href="#">LinkedIn</a>
+        </div>
+      </div>
+    </div>
+    <div class="home-container footer-bottom">
+      <span>© 2026 Smart Event Management System</span>
+      <span>Built for better experiences.</span>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/supabase-config.js"></script>
+  <script src="js/supabase-client.js"></script>
+  <script src="js/events-api.js"></script>
+  <script src="js/event-ui.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/pages/events-page.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

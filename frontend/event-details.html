@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Future of Digital & AI Summit 2026 - Join top engineers, AI innovators, and tech leaders at the Convention Centre, Islamabad.">
+  <title>Future of Digital & AI Summit 2026 | Smart Events</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="event-details-page">
+  <div class="page-glow page-glow-one"></div>
+  <div class="page-glow page-glow-two"></div>
+
+  <!-- Main Navigation Bar -->
+  <header class="navbar">
+    <a class="brand" href="index.html" aria-label="Smart Events home">
+      <span class="brand-mark">S</span>
+      <span>Smart<span>Events</span></span>
+    </a>
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="events.html" class="active">Events</a>
+      <a href="categories.html">Categories</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="login.html">Login</a>
+      <a class="nav-button" href="register.html">Get Started <span>→</span></a>
+    </nav>
+    <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false">☰</button>
+  </header>
+
+  <main class="home-container">
+    <div id="event-details-loader" aria-live="polite"></div>
+
+    <div id="event-details-content">
+    <!-- Breadcrumb & Quick Actions Bar -->
+    <div class="breadcrumb-bar reveal">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="index.html">Home</a>
+        <span class="breadcrumb-sep">/</span>
+        <a href="events.html">Events</a>
+        <span class="breadcrumb-sep">/</span>
+        <span class="breadcrumb-current" id="breadcrumb-current">Event</span>
+      </nav>
+      <div class="breadcrumb-actions">
+        <button class="action-pill-btn" id="shareBtn" type="button" title="Copy event link">
+          <span class="action-icon">🔗</span>
+          <span class="btn-text">Share Event</span>
+        </button>
+        <button class="action-pill-btn" id="saveBtn" type="button" title="Save to favorites">
+          <span class="action-icon">♡</span>
+          <span>Save</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Event Banner Section -->
+    <section class="event-hero-banner reveal">
+      <div class="event-hero-bg">
+        <div class="event-banner-decor-ring" aria-hidden="true"></div>
+        <div class="event-banner-orb" aria-hidden="true"></div>
+
+        <div class="event-hero-content">
+          <div class="event-badge-row">
+            <span class="badge-category" id="badge-category">✦ Event</span>
+            <span class="badge-status"><span class="pulse-dot"></span> Registration Open</span>
+          </div>
+
+          <h1 class="event-hero-title" id="event-hero-title">Loading event…</h1>
+          <p class="event-hero-summary" id="event-hero-summary">
+            Loading event details from Supabase…
+          </p>
+
+          <div class="event-meta-strip">
+            <div class="meta-item">
+              <span class="meta-icon-bubble">📅</span>
+              <div>
+                <small style="display:block; color:#878c9c; font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em;">Date</small>
+                <strong id="meta-date">—</strong>
+              </div>
+            </div>
+            <div class="meta-item">
+              <span class="meta-icon-bubble">⏰</span>
+              <div>
+                <small style="display:block; color:#878c9c; font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em;">Time</small>
+                <strong id="meta-time">—</strong>
+              </div>
+            </div>
+            <div class="meta-item">
+              <span class="meta-icon-bubble">📍</span>
+              <div>
+                <small style="display:block; color:#878c9c; font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em;">Location</small>
+                <strong id="meta-location">—</strong>
+              </div>
+            </div>
+            <div class="meta-item">
+              <span class="meta-icon-bubble">🏢</span>
+              <div>
+                <small style="display:block; color:#878c9c; font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em;">Organizer</small>
+                <strong id="meta-organizer">—</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Two-Column Event Details Layout -->
+    <div class="event-details-layout">
+      
+      <!-- Left Main Column -->
+      <div class="event-details-main">
+
+        <!-- About & Description -->
+        <article class="content-card reveal">
+          <div class="card-header-with-icon">
+            <div class="card-header-icon">✦</div>
+            <div>
+              <h2>About This Event</h2>
+              <p>Everything you need to know about the summit theme and sessions</p>
+            </div>
+          </div>
+
+          <div class="prose-text" id="about-description">
+            <p>Loading description…</p>
+          </div>
+
+          <!-- Key Highlights -->
+          <div class="highlights-grid">
+            <div class="highlight-item">
+              <div class="highlight-icon">✓</div>
+              <div>
+                <h4>6 World-Class Keynotes</h4>
+                <p>Learn directly from researchers and principal architects pushing frontier boundaries.</p>
+              </div>
+            </div>
+            <div class="highlight-item">
+              <div class="highlight-icon">✓</div>
+              <div>
+                <h4>Interactive AI Labs</h4>
+                <p>Hands-on sandbox workshops covering vector stores, inference optimization, and agents.</p>
+              </div>
+            </div>
+            <div class="highlight-item">
+              <div class="highlight-icon">✓</div>
+              <div>
+                <h4>Executive Networking</h4>
+                <p>Connect with 200+ engineering managers, technical founders, and industry peers.</p>
+              </div>
+            </div>
+            <div class="highlight-item">
+              <div class="highlight-icon">✓</div>
+              <div>
+                <h4>Verified Certificate &amp; Swag</h4>
+                <p>Receive an accredited digital certificate along with an exclusive summit toolkit.</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Organizer Profile Section -->
+        <article class="content-card reveal">
+          <div class="card-header-with-icon">
+            <div class="card-header-icon">👥</div>
+            <div>
+              <h2>Organized By</h2>
+              <p>Hosted by verified community and technology leaders</p>
+            </div>
+          </div>
+
+          <div class="organizer-profile-box">
+            <div class="organizer-info-group">
+              <div class="organizer-avatar-badge">TN</div>
+              <div class="organizer-names">
+                <h3>
+                  TechNext Innovations
+                  <span class="verified-tag">✓ Verified Organizer</span>
+                </h3>
+                <p>Empowering software talent &amp; building ecosystem bridges</p>
+              </div>
+            </div>
+            <div class="organizer-stats">
+              <div class="org-stat">
+                <strong>48+</strong>
+                <small>Events Hosted</small>
+              </div>
+              <div class="org-stat">
+                <strong>14.2K</strong>
+                <small>Attendees</small>
+              </div>
+              <div class="org-stat">
+                <strong>4.9 ★</strong>
+                <small>Community Rating</small>
+              </div>
+            </div>
+          </div>
+
+          <p class="organizer-bio">
+            TechNext Innovations is Pakistan's premier developer community and tech event organization. We host high-impact summits, national hackathons, and technical masterclasses connecting local innovators with global tech frontiers.
+          </p>
+        </article>
+
+        <!-- Event Schedule / Agenda Timeline -->
+        <article class="content-card reveal">
+          <div class="card-header-with-icon">
+            <div class="card-header-icon">⏱</div>
+            <div>
+              <h2>Event Schedule &amp; Agenda</h2>
+              <p>Detailed timeline of summit sessions, tracks, and breaks</p>
+            </div>
+          </div>
+
+          <div class="timeline-wrap">
+            <!-- Schedule Item 1 -->
+            <div class="timeline-item">
+              <div class="timeline-dot"></div>
+              <div class="timeline-card">
+                <div class="timeline-top">
+                  <span class="timeline-time-pill">09:30 AM – 10:15 AM</span>
+                  <span class="timeline-track-pill">Grand Foyer</span>
+                </div>
+                <h4>Check-in, Welcome Coffee &amp; Badge Collection</h4>
+                <p>Arrive early to pick up your registration badge, conference lanyard, and attendee kit while networking over morning refreshments.</p>
+                <div class="timeline-speaker">
+                  <span class="timeline-speaker-avatar">TN</span>
+                  <span>Hosted by the TechNext Welcome Committee</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Schedule Item 2 -->
+            <div class="timeline-item">
+              <div class="timeline-dot"></div>
+              <div class="timeline-card">
+                <div class="timeline-top">
+                  <span class="timeline-time-pill">10:15 AM – 11:30 AM</span>
+                  <span class="timeline-track-pill">Main Auditorium</span>
+                </div>
+                <h4>Keynote: The Architecture of Autonomous AI Agents</h4>
+                <p>An in-depth look at multi-agent reasoning, self-healing code loops, and what real production autonomous systems look like in 2026.</p>
+                <div class="timeline-speaker">
+                  <span class="timeline-speaker-avatar">SC</span>
+                  <span><strong>Dr. Sarah Chen</strong> • Principal AI Architect &amp; Researcher</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Schedule Item 3 -->
+            <div class="timeline-item">
+              <div class="timeline-dot"></div>
+              <div class="timeline-card">
+                <div class="timeline-top">
+                  <span class="timeline-time-pill">11:45 AM – 01:00 PM</span>
+                  <span class="timeline-track-pill">Hall B • Systems Track</span>
+                </div>
+                <h4>Panel: Scaling Cloud Workloads for Generative Inference</h4>
+                <p>Engineering leads discuss hardware accelerators, edge latency, distributed vector memory, and minimizing inference costs.</p>
+                <div class="timeline-speaker">
+                  <span class="timeline-speaker-avatar">HR</span>
+                  <span><strong>Hamza Raza</strong> (Cloud Director) with Industry Panelists</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Schedule Item 4 -->
+            <div class="timeline-item">
+              <div class="timeline-dot"></div>
+              <div class="timeline-card">
+                <div class="timeline-top">
+                  <span class="timeline-time-pill">01:00 PM – 02:00 PM</span>
+                  <span class="timeline-track-pill">Skyline Terrace</span>
+                </div>
+                <h4>Networking Buffet Lunch &amp; Partner Showcase</h4>
+                <p>Enjoy a complimentary multi-course luncheon, tour partner exhibition booths, and demo cutting-edge tools built by emerging startups.</p>
+                <div class="timeline-speaker">
+                  <span class="timeline-speaker-avatar">🍴</span>
+                  <span>Complimentary for all registered summit ticket holders</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Schedule Item 5 -->
+            <div class="timeline-item">
+              <div class="timeline-dot"></div>
+              <div class="timeline-card">
+                <div class="timeline-top">
+                  <span class="timeline-time-pill">02:00 PM – 03:30 PM</span>
+                  <span class="timeline-track-pill">Lab Track 1</span>
+                </div>
+                <h4>Hands-on Workshop: Building Resilient AI Pipelines</h4>
+                <p>Interactive coding workshop walking through live deployment of self-evaluating pipelines, semantic caches, and observability hooks.</p>
+                <div class="timeline-speaker">
+                  <span class="timeline-speaker-avatar">ZK</span>
+                  <span><strong>Zainab Khan</strong> • Lead Platform Engineer</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Schedule Item 6 -->
+            <div class="timeline-item">
+              <div class="timeline-dot"></div>
+              <div class="timeline-card">
+                <div class="timeline-top">
+                  <span class="timeline-time-pill">03:45 PM – 05:00 PM</span>
+                  <span class="timeline-track-pill">Main Auditorium</span>
+                </div>
+                <h4>Closing Keynote, Awards &amp; Certificate Ceremony</h4>
+                <p>Summary of core technical themes, presentation of community innovation awards, and distribution of verified participation credentials.</p>
+                <div class="timeline-speaker">
+                  <span class="timeline-speaker-avatar">TN</span>
+                  <span>Executive Summit Panel &amp; Guests of Honor</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Location & Venue Details -->
+        <article class="content-card reveal">
+          <div class="card-header-with-icon">
+            <div class="card-header-icon">📍</div>
+            <div>
+              <h2>Venue &amp; Location</h2>
+              <p>Getting to the convention hall &amp; accessibility details</p>
+            </div>
+          </div>
+
+          <div class="venue-grid">
+            <div class="venue-details">
+              <h3 id="venue-name">Venue</h3>
+              <p class="venue-address" id="venue-address">—</p>
+
+              <div class="venue-amenities">
+                <span class="amenity-chip">⚡ High-Speed Wi-Fi</span>
+                <span class="amenity-chip">🅿 Free Valet Parking</span>
+                <span class="amenity-chip">♿ Wheelchair Accessible</span>
+                <span class="amenity-chip">☕ Cafe &amp; Dining Hall</span>
+                <span class="amenity-chip">🚕 Ride-Share Drop-off</span>
+              </div>
+
+              <a class="venue-directions-btn" href="https://maps.google.com/?q=Convention+Centre+Islamabad" target="_blank" rel="noopener noreferrer">
+                <span>View on Google Maps</span> ↗
+              </a>
+            </div>
+
+            <div class="venue-map-mockup">
+              <div class="venue-pin">📍</div>
+              <div class="venue-map-label">Convention Centre Islamabad</div>
+              <div class="venue-map-coords">33.7042° N, 73.0945° E</div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+
+      <!-- Right Sidebar Column (Sticky Registration & Ticket Card) -->
+      <aside class="event-details-sidebar">
+        <div class="sticky-sidebar-card reveal">
+          
+          <!-- Pricing Header -->
+          <div class="ticket-pricing-row">
+            <div>
+              <span class="price-label">Capacity</span>
+              <div class="price-value" id="sidebar-capacity">—</div>
+            </div>
+            <span class="tier-tag">Open Registration</span>
+          </div>
+
+          <!-- Available Seats Progress Widget -->
+          <div class="seats-widget">
+            <div class="seats-widget-header">
+              <strong><span>💺</span> Available Seats</strong>
+              <span class="seats-left-pill" id="seats-left-pill">—</span>
+            </div>
+            <div class="progress-track" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" aria-label="Seat registration progress">
+              <div class="progress-fill" id="seats-progress-fill" style="width:0%"></div>
+            </div>
+            <div class="seats-note">
+              <span id="seats-note-registered">—</span>
+              <span id="seats-note-percent">—</span>
+            </div>
+          </div>
+
+          <!-- Registration CTA Buttons (leading to login/register page) -->
+          <div class="ticket-cta-actions">
+            <button class="button button-primary btn-register-main" type="button" id="btnRegisterEvent">
+              Register for Event <span>→</span>
+            </button>
+            <a class="button button-ghost btn-login-secondary" id="btnAuthSecondary" href="login.html">
+              Already have an account? Log In
+            </a>
+            <p class="form-helper" id="registerStatusMsg"></p>
+          </div>
+
+          <!-- What's Included in the Registration -->
+          <div class="ticket-perks">
+            <div class="ticket-perks-title">Pass Includes</div>
+            <ul class="perks-list">
+              <li><span class="perk-check">✓</span> Full access to all 6 keynote &amp; breakout sessions</li>
+              <li><span class="perk-check">✓</span> Hands-on AI workshop and code sandbox</li>
+              <li><span class="perk-check">✓</span> Complimentary buffet luncheon &amp; coffee</li>
+              <li><span class="perk-check">✓</span> Official digital verified summit certificate</li>
+              <li><span class="perk-check">✓</span> Summit swag pack &amp; networking access</li>
+            </ul>
+          </div>
+
+          <!-- Snapshot Meta Table -->
+          <div class="sidebar-meta-list">
+            <div class="sidebar-meta-row">
+              <span>Format</span>
+              <strong>In-Person Conference</strong>
+            </div>
+            <div class="sidebar-meta-row">
+              <span>Language</span>
+              <strong>English &amp; Urdu</strong>
+            </div>
+            <div class="sidebar-meta-row">
+              <span>Audience</span>
+              <strong>Developers &amp; Leaders</strong>
+            </div>
+            <div class="sidebar-meta-row">
+              <span>Refund Policy</span>
+              <strong>Full refund up to 7 days prior</strong>
+            </div>
+          </div>
+
+          <div class="sidebar-trust">
+            <span>🔒 Secure Checkout • Instant Confirmation QR</span>
+          </div>
+
+        </div>
+      </aside>
+
+    </div>
+
+    <!-- Related Events Section -->
+    <section class="related-events-section">
+      <div class="section-heading related-header reveal">
+        <div>
+          <span class="section-kicker">DISCOVER MORE</span>
+          <h2>Related <span>Events</span></h2>
+        </div>
+        <a href="events.html" class="text-link">Browse all events <span>→</span></a>
+      </div>
+
+      <div class="event-grid" id="related-events-grid" aria-live="polite">
+        <!-- Populated by js/pages/event-details-page.js -->
+      </div>
+    </section>
+
+    <!-- Call to Action Banner -->
+    <section class="cta-section reveal">
+      <div class="cta-inner">
+        <div>
+          <span class="section-kicker">QUESTIONS ABOUT THIS EVENT?</span>
+          <h2>Have questions or need <span>group tickets?</span></h2>
+          <p>Reach out to our event support team or get special group passes for teams of 5 or more.</p>
+        </div>
+        <a class="button button-light" href="contact.html">Contact Team <span>↗</span></a>
+      </div>
+    </section>
+    </div><!-- /#event-details-content -->
+  </main>
+
+  <!-- Registration Confirmation Modal -->
+  <div class="reg-modal-backdrop" id="registrationModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modalEventTitle">
+    <div class="reg-modal-box">
+      <button class="reg-modal-close" id="regModalCloseBtn" type="button" aria-label="Close modal">×</button>
+
+      <!-- Step 1: Confirmation Form & Summary -->
+      <div class="reg-modal-step active" id="regStepConfirm">
+        <div class="reg-modal-header">
+          <span class="eyebrow"><span class="eyebrow-dot"></span> Confirm Pass</span>
+          <h2 id="modalEventTitle">Confirm Your Event Pass</h2>
+          <p>Review details below before finalizing your registration.</p>
+        </div>
+
+        <div class="reg-summary-card">
+          <div class="reg-summary-row">
+            <span class="label">Event</span>
+            <strong id="modalSummaryEvent">—</strong>
+          </div>
+          <div class="reg-summary-row">
+            <span class="label">Date &amp; Time</span>
+            <span id="modalSummaryDateTime">—</span>
+          </div>
+          <div class="reg-summary-row">
+            <span class="label">Location</span>
+            <span id="modalSummaryLocation">—</span>
+          </div>
+          <div class="reg-summary-row">
+            <span class="label">Attendee</span>
+            <div>
+              <strong id="modalSummaryUser">—</strong>
+              <small id="modalSummaryEmail" style="display:block; color:#878c9c; font-size:0.75rem;"></small>
+            </div>
+          </div>
+          <div class="reg-summary-row">
+            <span class="label">Quantity</span>
+            <div style="display:flex;align-items:center;gap:8px;">
+              <button type="button" id="regQtyMinus" class="button button-ghost" style="padding:2px 10px;font-size:1.1rem;line-height:1;min-width:32px;">-</button>
+              <strong id="regQtyVal" style="font-size:1.1rem;min-width:24px;text-align:center;">1</strong>
+              <button type="button" id="regQtyPlus" class="button button-ghost" style="padding:2px 10px;font-size:1.1rem;line-height:1;min-width:32px;">+</button>
+            </div>
+          </div>
+          <div class="reg-summary-row">
+            <span class="label">Seat Status</span>
+            <span class="seat-badge-guaranteed" id="modalSummarySeats">⚡ Seat Guaranteed</span>
+          </div>
+        </div>
+
+        <div class="form-alert form-alert-error" id="regModalAlert" role="alert" aria-live="polite"></div>
+
+        <div class="reg-modal-actions">
+          <button class="button button-primary" type="button" id="btnConfirmModalSubmit">
+            <span>Confirm &amp; Reserve Pass →</span>
+          </button>
+          <button class="button button-ghost" type="button" id="btnConfirmModalCancel">
+            Cancel
+          </button>
+        </div>
+      </div>
+
+      <!-- Step 2: Loading / Processing -->
+      <div class="reg-modal-step" id="regStepLoading" hidden>
+        <div class="reg-modal-loading-content">
+          <div class="reg-spinner"></div>
+          <h3>Securing your pass…</h3>
+          <p>Please wait while we record your registration in Supabase.</p>
+        </div>
+      </div>
+
+      <!-- Step 3: Success Confirmation -->
+      <div class="reg-modal-step" id="regStepSuccess" hidden>
+        <div class="reg-success-card">
+          <div class="success-icon-badge">🎉</div>
+          <span class="eyebrow" style="margin: 12px 0 6px;"><span class="eyebrow-dot" style="background:#10b981;"></span> Registration Confirmed</span>
+          <h2 id="regSuccessTitle">You're All Set!</h2>
+          <p id="regSuccessMsg">Your pass for <strong>Event</strong> has been successfully confirmed.</p>
+
+          <div class="ticket-stub-preview">
+            <div class="stub-header">
+              <span class="brand-mark-sm">S</span>
+              <span>Smart Events Official Pass</span>
+              <span class="pass-status-pill">CONFIRMED</span>
+            </div>
+            <div class="stub-body">
+              <div class="stub-title" id="stubEventTitle">Event Title</div>
+              <div class="stub-meta">
+                <div><small>DATE</small><strong id="stubEventDate">—</strong></div>
+                <div><small>PASS ID</small><strong id="stubPassId">#REG-000000</strong></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="reg-modal-actions">
+            <a class="button button-primary" href="dashboard/registrations.html" id="btnGoToRegistrations">
+              View My Registrations <span>→</span>
+            </a>
+            <button class="button button-ghost" type="button" id="btnSuccessClose">
+              Close
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 4: Error / Capacity Reached -->
+      <div class="reg-modal-step" id="regStepError" hidden>
+        <div class="reg-error-card">
+          <div class="error-icon-badge">⚠️</div>
+          <h2 id="regErrorTitle">Registration Notice</h2>
+          <p id="regErrorMsg">Could not complete your registration.</p>
+
+          <div class="reg-modal-actions">
+            <a class="button button-primary" href="dashboard/registrations.html" id="btnErrorGoToDashboard" hidden>
+              View My Registrations <span>→</span>
+            </a>
+            <button class="button button-ghost" type="button" id="btnErrorClose">
+              Close
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Site Footer -->
+  <footer class="footer">
+    <div class="home-container footer-main">
+      <div class="footer-brand">
+        <a class="brand" href="index.html">
+          <span class="brand-mark">S</span>
+          <span>Smart<span>Events</span></span>
+        </a>
+        <p>Discover experiences.<br>Make moments matter.</p>
+      </div>
+      <div class="footer-links">
+        <div>
+          <h4>Explore</h4>
+          <a href="events.html">All Events</a>
+          <a href="categories.html">Categories</a>
+          <a href="about.html">About Us</a>
+        </div>
+        <div>
+          <h4>Support</h4>
+          <a href="contact.html">Contact</a>
+          <a href="login.html">Login</a>
+          <a href="register.html">Register</a>
+        </div>
+        <div>
+          <h4>Follow</h4>
+          <a href="#">Instagram</a>
+          <a href="#">Facebook</a>
+          <a href="#">LinkedIn</a>
+        </div>
+      </div>
+    </div>
+    <div class="home-container footer-bottom">
+      <span>© 2026 Smart Event Management System</span>
+      <span>Built for better experiences.</span>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/supabase-config.js"></script>
+  <script src="js/supabase-client.js"></script>
+  <script src="js/events-api.js"></script>
+  <script src="js/event-ui.js"></script>
+  <script src="js/registrations-api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/pages/event-details-page.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    // Quick interactions for Share and Save buttons
+    document.addEventListener("DOMContentLoaded", () => {
+      const shareBtn = document.getElementById("shareBtn");
+      if (shareBtn) {
+        shareBtn.addEventListener("click", () => {
+          const btnText = shareBtn.querySelector(".btn-text");
+          const originalText = btnText ? btnText.textContent : "Share Event";
+          
+          const doFeedback = () => {
+            shareBtn.classList.add("copied");
+            if (btnText) btnText.textContent = "Link Copied!";
+            setTimeout(() => {
+              shareBtn.classList.remove("copied");
+              if (btnText) btnText.textContent = originalText;
+            }, 2000);
+          };
+
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(window.location.href).then(doFeedback).catch(doFeedback);
+          } else {
+            try {
+              const tempInput = document.createElement("input");
+              tempInput.value = window.location.href;
+              document.body.appendChild(tempInput);
+              tempInput.select();
+              document.execCommand("copy");
+              document.body.removeChild(tempInput);
+            } catch (e) {}
+            doFeedback();
+          }
+        });
+      }
+
+      const saveBtn = document.getElementById("saveBtn");
+      if (saveBtn) {
+        saveBtn.addEventListener("click", () => {
+          const icon = saveBtn.querySelector(".action-icon");
+          const isSaved = icon.textContent === "♥";
+          icon.textContent = isSaved ? "♡" : "♥";
+          saveBtn.style.color = isSaved ? "" : "#f472b6";
+          saveBtn.style.borderColor = isSaved ? "" : "rgba(244, 114, 182, 0.4)";
+        });
+      }
+    });
+  </script>
+</body>
+</html>

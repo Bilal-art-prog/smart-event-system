@@ -1,0 +1,12 @@
+# Supabase secrets — never commit real keys
+frontend/js/supabase-config.js
+backend/supabase/.env
+.env
+.env.local
+*.env.local
+
+# OS & editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

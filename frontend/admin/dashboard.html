@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Smart Events admin overview.">
+  <title>Admin Dashboard | Smart Events</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body class="admin-app">
+  <div class="auth-gate" id="adminAuthGate">Checking admin access…</div>
+
+  <aside class="admin-sidebar">
+    <a class="admin-brand" href="dashboard.html">
+      <span class="admin-brand-mark">S</span>
+      <span><strong>Smart Events</strong><small>Admin</small></span>
+    </a>
+    <div class="admin-side-user">
+      <div class="admin-side-avatar" id="adminAvatar">A</div>
+      <div>
+        <strong id="adminName">Administrator</strong>
+        <small id="adminEmail"></small>
+      </div>
+    </div>
+    <nav class="admin-nav" aria-label="Admin">
+      <a class="active" href="dashboard.html"><span class="nav-ico">▣</span> Dashboard</a>
+      <a href="events.html"><span class="nav-ico">📅</span> Events</a>
+      <a href="create-event.html"><span class="nav-ico">＋</span> Create Event</a>
+      <a href="categories.html"><span class="nav-ico">✦</span> Categories</a>
+      <a href="registrations.html"><span class="nav-ico">🎟️</span> Registrations</a>
+      <a href="users.html"><span class="nav-ico">👤</span> Users</a>
+      <button class="admin-logout" type="button" data-logout><span class="nav-ico">↩</span> Logout</button>
+    </nav>
+  </aside>
+
+  <div class="admin-workspace">
+    <header class="admin-topbar">
+      <div>
+        <h1>Dashboard</h1>
+        <p>Overview of events, users, and registrations</p>
+      </div>
+      <div class="admin-topbar-actions">
+        <a class="button button-ghost" href="../index.html">View site</a>
+        <a class="button button-primary" href="create-event.html">Create Event</a>
+      </div>
+    </header>
+
+    <main class="admin-main">
+      <section class="admin-stats">
+        <article class="admin-stat-card">
+          <small>Total events</small>
+          <strong id="statTotalEvents">—</strong>
+          <span>Published listings</span>
+        </article>
+        <article class="admin-stat-card">
+          <small>Total users</small>
+          <strong id="statTotalUsers">—</strong>
+          <span>Registered accounts</span>
+        </article>
+        <article class="admin-stat-card">
+          <small>Total registrations</small>
+          <strong id="statTotalRegistrations">—</strong>
+          <span>All-time sign-ups</span>
+        </article>
+      </section>
+
+      <section class="admin-panels">
+        <article class="admin-panel">
+          <div class="admin-panel-head">
+            <h2>Upcoming events</h2>
+            <a class="text-link" href="events.html">All events →</a>
+          </div>
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Event</th>
+                <th>Date</th>
+                <th>Location</th>
+              </tr>
+            </thead>
+            <tbody id="upcomingEventsBody">
+              <tr><td colspan="3" class="admin-empty">Loading…</td></tr>
+            </tbody>
+          </table>
+        </article>
+
+        <article class="admin-panel">
+          <div class="admin-panel-head">
+            <h2>Recent registrations</h2>
+            <a class="text-link" href="registrations.html">View all →</a>
+          </div>
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Attendee</th>
+                <th>Event</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="recentRegistrationsBody">
+              <tr><td colspan="3" class="admin-empty">Loading…</td></tr>
+            </tbody>
+          </table>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../js/supabase-config.js"></script>
+  <script src="../js/supabase-client.js"></script>
+  <script src="../js/event-ui.js"></script>
+  <script src="../js/admin-ui.js"></script>
+  <script src="../js/admin-api.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/admin-shell.js"></script>
+  <script src="../js/pages/admin-home.js"></script>
+</body>
+</html>

@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Your Smart Events dashboard — profile, registrations, and upcoming events.">
+  <title>Dashboard | Smart Events</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/dashboard.css">
+</head>
+<body class="dashboard-page">
+  <div class="page-glow page-glow-one"></div>
+  <div class="page-glow page-glow-two"></div>
+
+  <header class="navbar">
+    <a class="brand" href="../index.html" aria-label="Smart Events home">
+      <span class="brand-mark">S</span>
+      <span>Smart<span>Events</span></span>
+    </a>
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="../index.html">Home</a>
+      <a href="../events.html">Events</a>
+      <a href="../categories.html">Categories</a>
+      <a href="../about.html">About</a>
+      <a href="../contact.html">Contact</a>
+      <a href="dashboard.html" class="active">Dashboard</a>
+      <a class="nav-button" href="#" data-logout>Sign Out</a>
+    </nav>
+    <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false">☰</button>
+  </header>
+
+  <main class="home-container">
+    <div class="auth-gate">Checking your session…</div>
+    <div class="dashboard-shell">
+      <aside class="dash-sidebar">
+        <div class="dash-side-user">
+          <div class="dash-side-avatar" id="shellAvatar">U</div>
+          <div>
+            <strong id="shellUserName">Loading…</strong>
+            <small id="shellUserEmail"></small>
+          </div>
+        </div>
+        <nav class="dash-side-nav" aria-label="Dashboard">
+          <a class="active" href="dashboard.html">Overview</a>
+          <a href="registrations.html">My Registrations</a>
+          <a href="profile.html">Profile</a>
+          <a href="../events.html">Browse Events</a>
+          <button type="button" data-logout>Sign Out</button>
+        </nav>
+      </aside>
+
+      <div class="dash-main">
+        <section class="profile-hero-card">
+          <div class="profile-info-wrap">
+            <div class="profile-avatar-large" id="userAvatar">U</div>
+            <div class="profile-meta-text">
+              <h1 id="welcomeName">Welcome back</h1>
+              <p id="userFullName">Loading profile…</p>
+              <p id="userEmail"></p>
+              <div class="profile-badges-row">
+                <span class="profile-role-pill" id="userRoleBadge">USER</span>
+                <span class="badge-status"><span class="pulse-dot"></span> Account Active</span>
+                <span class="profile-joined-text" id="userCreatedAt"></span>
+              </div>
+            </div>
+          </div>
+          <div class="profile-actions">
+            <a class="button button-primary" href="profile.html">Edit Profile</a>
+            <button class="button btn-logout-dash" type="button" data-logout>Sign Out</button>
+          </div>
+        </section>
+
+        <div class="dashboard-stats-ribbon">
+          <div class="dash-stat-box">
+            <div class="dash-stat-icon">🎟️</div>
+            <div><strong id="statRegistrationsCount">0</strong><small>Active registrations</small></div>
+          </div>
+          <div class="dash-stat-box">
+            <div class="dash-stat-icon">📅</div>
+            <div><strong id="statUpcomingCount">0</strong><small>Upcoming registered</small></div>
+          </div>
+          <div class="dash-stat-box">
+            <div class="dash-stat-icon">▣</div>
+            <div><strong id="statTotalCount">0</strong><small>Total sign-ups</small></div>
+          </div>
+          <div class="dash-stat-box">
+            <div class="dash-stat-icon">✦</div>
+            <div><strong>Ready</strong><small>Account status</small></div>
+          </div>
+        </div>
+
+        <section>
+          <div class="dash-section-header">
+            <div>
+              <span class="section-kicker">QUICK ACTIONS</span>
+              <h2>What would you like to do?</h2>
+            </div>
+          </div>
+          <div class="quick-actions">
+            <a class="quick-action-card" href="../events.html"><span>↗</span><strong>Browse events</strong><p>Find your next conference, concert, or workshop.</p></a>
+            <a class="quick-action-card" href="registrations.html"><span>🎟️</span><strong>My registrations</strong><p>View dates, locations, and cancel if needed.</p></a>
+            <a class="quick-action-card" href="profile.html"><span>✎</span><strong>Update profile</strong><p>Keep your name and photo current.</p></a>
+          </div>
+        </section>
+
+        <section>
+          <div class="dash-section-header">
+            <div>
+              <span class="section-kicker">YOUR SCHEDULE</span>
+              <h2>Registered events</h2>
+            </div>
+            <a class="text-link" href="registrations.html">View all <span>→</span></a>
+          </div>
+          <div class="event-grid" id="userRegistrationsGrid"></div>
+        </section>
+
+        <section>
+          <div class="dash-section-header">
+            <div>
+              <span class="section-kicker">DISCOVER</span>
+              <h2>Upcoming events</h2>
+            </div>
+            <a class="text-link" href="../events.html">View all <span>→</span></a>
+          </div>
+          <div class="event-grid" id="recommendedEventsGrid"></div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="home-container footer-bottom">
+      <span>© 2026 Smart Event Management System</span>
+      <span>User dashboard</span>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../js/supabase-config.js"></script>
+  <script src="../js/supabase-client.js"></script>
+  <script src="../js/events-api.js"></script>
+  <script src="../js/event-ui.js"></script>
+  <script src="../js/registrations-api.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/dashboard-shell.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/pages/dashboard-home.js"></script>
+</body>
+</html>

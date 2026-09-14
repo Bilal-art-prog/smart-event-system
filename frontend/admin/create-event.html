@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create Event | Admin</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body class="admin-app">
+  <div class="auth-gate" id="adminAuthGate">Checking admin access…</div>
+  <aside class="admin-sidebar">
+    <a class="admin-brand" href="dashboard.html">
+      <span class="admin-brand-mark">S</span>
+      <span><strong>Smart Events</strong><small>Admin</small></span>
+    </a>
+    <div class="admin-side-user">
+      <div class="admin-side-avatar" id="adminAvatar">A</div>
+      <div><strong id="adminName">Administrator</strong><small id="adminEmail"></small></div>
+    </div>
+    <nav class="admin-nav" aria-label="Admin">
+      <a href="dashboard.html"><span class="nav-ico">▣</span> Dashboard</a>
+      <a href="events.html"><span class="nav-ico">📅</span> Events</a>
+      <a class="active" href="create-event.html"><span class="nav-ico">＋</span> Create Event</a>
+      <a href="categories.html"><span class="nav-ico">✦</span> Categories</a>
+      <a href="registrations.html"><span class="nav-ico">🎟️</span> Registrations</a>
+      <a href="users.html"><span class="nav-ico">👤</span> Users</a>
+      <button class="admin-logout" type="button" data-logout><span class="nav-ico">↩</span> Logout</button>
+    </nav>
+  </aside>
+  <div class="admin-workspace">
+    <header class="admin-topbar">
+      <div>
+        <h1 id="eventPageTitle">Create Event</h1>
+        <p id="eventPageSub">Add a new listing to the public events catalog</p>
+      </div>
+      <a class="button button-ghost" href="events.html">Back to events</a>
+    </header>
+    <main class="admin-main">
+      <form class="admin-form" id="eventForm" novalidate>
+        <div class="admin-alert" id="eventAlert" role="alert"></div>
+        <div class="form-grid">
+          <div class="form-group full">
+            <label class="form-label" for="eventTitle">Title <span class="req">*</span></label>
+            <input class="form-input" id="eventTitle" type="text" required minlength="3">
+            <div class="field-error" id="titleError"></div>
+          </div>
+          <div class="form-group full">
+            <label class="form-label" for="eventDescription">Description</label>
+            <textarea class="form-textarea" id="eventDescription" rows="4"></textarea>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="eventCategory">Category <span class="req">*</span></label>
+            <select class="form-select" id="eventCategory" required>
+              <option value="">Select a category</option>
+            </select>
+            <div class="field-error" id="categoryError"></div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="eventCapacity">Capacity <span class="req">*</span></label>
+            <input class="form-input" id="eventCapacity" type="number" min="1" required>
+            <div class="field-error" id="capacityError"></div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="eventDate">Date <span class="req">*</span></label>
+            <input class="form-input" id="eventDate" type="date" required>
+            <div class="field-error" id="dateError"></div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="eventTime">Time <span class="req">*</span></label>
+            <input class="form-input" id="eventTime" type="time" required>
+            <div class="field-error" id="timeError"></div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="eventLocation">Location <span class="req">*</span></label>
+            <input class="form-input" id="eventLocation" type="text" required>
+            <div class="field-error" id="locationError"></div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="eventOrganizer">Organizer <span class="req">*</span></label>
+            <input class="form-input" id="eventOrganizer" type="text" required>
+            <div class="field-error" id="organizerError"></div>
+          </div>
+          <div class="form-group full">
+            <label class="form-label" for="eventImage">Image URL</label>
+            <input class="form-input" id="eventImage" type="url" placeholder="https://…">
+          </div>
+        </div>
+        <button class="button button-primary" type="submit" id="eventSubmitBtn" style="margin-top:12px;">Save Event</button>
+      </form>
+    </main>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../js/supabase-config.js"></script>
+  <script src="../js/supabase-client.js"></script>
+  <script src="../js/event-ui.js"></script>
+  <script src="../js/admin-ui.js"></script>
+  <script src="../js/admin-api.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/admin-shell.js"></script>
+  <script src="../js/pages/admin-event-form.js"></script>
+</body>
+</html>

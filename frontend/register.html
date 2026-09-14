@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Create your Smart Events account to register for events, save favorites, and manage tickets.">
+  <title>Register | Smart Events</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .auth-page { position: relative; }
+    .auth-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: calc(100vh - 82px);
+      align-items: stretch;
+    }
+    .auth-visual {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 60px 56px;
+      overflow: hidden;
+      border-right: 1px solid var(--line);
+      background:
+        radial-gradient(circle at 85% 15%, rgba(34, 211, 238, 0.18) 0%, transparent 42%),
+        radial-gradient(circle at 10% 80%, rgba(139, 92, 246, 0.22) 0%, transparent 45%),
+        rgba(16, 18, 26, 0.55);
+    }
+    .auth-visual::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
+      background-size: 48px 48px;
+      pointer-events: none;
+    }
+    .auth-visual-content { position: relative; z-index: 1; max-width: 440px; }
+    .auth-visual h2 {
+      margin: 18px 0 14px;
+      font: 700 clamp(2rem, 3.5vw, 2.75rem) / 1.1 'Space Grotesk', sans-serif;
+      letter-spacing: -0.04em;
+    }
+    .auth-visual h2 span {
+      background: linear-gradient(100deg, #c4b5fd 5%, #67e8f9 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .auth-visual > .auth-visual-content > p {
+      color: var(--muted);
+      font-size: 0.95rem;
+      line-height: 1.75;
+      margin-bottom: 32px;
+    }
+    .auth-perks { list-style: none; display: flex; flex-direction: column; gap: 14px; }
+    .auth-perks li {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.84rem;
+      color: #c2c5d1;
+    }
+    .auth-perk-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      background: rgba(139, 92, 246, 0.12);
+      border: 1px solid rgba(167, 139, 250, 0.22);
+      color: #c4b5fd;
+      display: grid;
+      place-items: center;
+      font-size: 0.85rem;
+      flex-shrink: 0;
+    }
+    .auth-form-section {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 48px 32px;
+    }
+    .auth-card {
+      width: min(440px, 100%);
+      padding: 40px 36px;
+      border: 1px solid rgba(167, 139, 250, 0.22);
+      border-radius: 24px;
+      background: rgba(16, 18, 26, 0.82);
+      backdrop-filter: blur(20px);
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.4);
+    }
+    .auth-card-header { margin-bottom: 28px; }
+    .auth-card-header h1 {
+      font: 700 1.75rem 'Space Grotesk', sans-serif;
+      letter-spacing: -0.03em;
+      margin: 10px 0 6px;
+    }
+    .auth-card-header p { color: var(--muted); font-size: 0.86rem; }
+    .password-field-wrap { position: relative; }
+    .password-field-wrap .form-input { padding-right: 48px; }
+    .password-toggle {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 34px;
+      height: 34px;
+      border: none;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.04);
+      color: #9da1ad;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: color 0.2s ease, background 0.2s ease;
+    }
+    .password-toggle:hover { color: #fff; background: rgba(139, 92, 246, 0.15); }
+    .strength-meter {
+      margin-top: 10px;
+    }
+    .strength-meter-track {
+      height: 5px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+      margin-bottom: 6px;
+    }
+    .strength-meter-fill {
+      height: 100%;
+      width: 0;
+      border-radius: 99px;
+      transition: width 0.3s ease, background 0.3s ease;
+    }
+    .strength-meter-fill.weak { width: 25%; background: #f87171; }
+    .strength-meter-fill.fair { width: 50%; background: #fbbf24; }
+    .strength-meter-fill.good { width: 75%; background: #22d3ee; }
+    .strength-meter-fill.strong { width: 100%; background: #63e6be; }
+    .strength-label {
+      font-size: 0.72rem;
+      color: #727785;
+    }
+    .strength-label span { font-weight: 600; }
+    .strength-label span.weak { color: #f87171; }
+    .strength-label span.fair { color: #fbbf24; }
+    .strength-label span.good { color: #22d3ee; }
+    .strength-label span.strong { color: #63e6be; }
+    .strength-hints {
+      list-style: none;
+      margin-top: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .strength-hints li {
+      font-size: 0.7rem;
+      color: #6c717e;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .strength-hints li.met { color: #63e6be; }
+    .strength-hints li::before {
+      content: "○";
+      font-size: 0.55rem;
+    }
+    .strength-hints li.met::before { content: "●"; }
+    .auth-checkbox-label {
+      display: inline-flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.82rem;
+      color: #b0b4c0;
+      cursor: pointer;
+      user-select: none;
+      line-height: 1.5;
+      margin: 4px 0 24px;
+    }
+    .auth-checkbox-label input {
+      width: 17px;
+      height: 17px;
+      margin-top: 2px;
+      accent-color: #8b5cf6;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .auth-checkbox-label a {
+      color: #c4b5fd;
+      font-weight: 600;
+    }
+    .auth-checkbox-label a:hover { color: #fff; }
+    .auth-submit {
+      width: 100%;
+      min-height: 52px;
+      border: none;
+      cursor: pointer;
+      position: relative;
+    }
+    .auth-submit:disabled {
+      opacity: 0.72;
+      cursor: not-allowed;
+      transform: none !important;
+    }
+    .auth-submit .btn-spinner {
+      display: none;
+      width: 18px;
+      height: 18px;
+      border: 2px solid rgba(255, 255, 255, 0.35);
+      border-top-color: #fff;
+      border-radius: 50%;
+      animation: authSpin 0.7s linear infinite;
+    }
+    .auth-submit.is-loading .btn-label { opacity: 0; }
+    .auth-submit.is-loading .btn-spinner { display: block; position: absolute; }
+    @keyframes authSpin { to { transform: rotate(360deg); } }
+    .form-alert {
+      display: none;
+      padding: 14px 16px;
+      border-radius: 12px;
+      font-size: 0.82rem;
+      line-height: 1.5;
+      margin-bottom: 20px;
+    }
+    .form-alert.active { display: block; }
+    .form-alert-error {
+      background: rgba(248, 113, 113, 0.1);
+      border: 1px solid rgba(248, 113, 113, 0.35);
+      color: #fecaca;
+    }
+    .form-alert-success {
+      background: rgba(99, 230, 190, 0.1);
+      border: 1px solid rgba(99, 230, 190, 0.35);
+      color: #baf3e1;
+    }
+    .auth-switch {
+      margin-top: 24px;
+      padding-top: 22px;
+      border-top: 1px solid var(--line);
+      text-align: center;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+    .auth-switch a { color: #c4b5fd; font-weight: 600; margin-left: 4px; }
+    .auth-switch a:hover { color: #fff; }
+    @media (max-width: 900px) {
+      .auth-layout { grid-template-columns: 1fr; min-height: auto; }
+      .auth-visual { display: none; }
+      .auth-form-section { padding: 40px 0 80px; }
+      .auth-card { padding: 32px 24px; }
+    }
+    @media (max-width: 700px) {
+      .auth-form-section { padding-bottom: 60px; }
+    }
+  </style>
+</head>
+<body class="auth-page">
+  <div class="page-glow page-glow-one"></div>
+  <div class="page-glow page-glow-two"></div>
+
+  <header class="navbar">
+    <a class="brand" href="index.html" aria-label="Smart Events home">
+      <span class="brand-mark">S</span>
+      <span>Smart<span>Events</span></span>
+    </a>
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="events.html">Events</a>
+      <a href="categories.html">Categories</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="login.html">Login</a>
+      <a class="nav-button active" href="register.html">Get Started <span>→</span></a>
+    </nav>
+    <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false">☰</button>
+  </header>
+
+  <main class="home-container auth-layout">
+    <aside class="auth-visual" aria-hidden="true">
+      <div class="auth-visual-content">
+        <span class="eyebrow"><span class="eyebrow-dot"></span> Join Smart Events</span>
+        <h2>Start discovering <span>what's next.</span></h2>
+        <p>Create a free account to register for events, save favorites, and receive personalized recommendations.</p>
+        <ul class="auth-perks">
+          <li><span class="auth-perk-icon">✦</span> One-click event registration</li>
+          <li><span class="auth-perk-icon">▣</span> Digital tickets with QR passes</li>
+          <li><span class="auth-perk-icon">↗</span> Organizer tools when you're ready</li>
+        </ul>
+      </div>
+    </aside>
+
+    <section class="auth-form-section">
+      <div class="auth-card">
+        <div class="auth-card-header">
+          <span class="eyebrow"><span class="eyebrow-dot"></span> Get Started</span>
+          <h1>Create your account</h1>
+          <p>Fill in your details to join Smart Events.</p>
+        </div>
+
+        <div class="form-alert form-alert-error" id="formAlert" role="alert" aria-live="polite"></div>
+
+        <!-- Supabase: wire to supabase.auth.signUp({ email, password, options: { data: { full_name } } }) -->
+        <form id="registerForm" novalidate data-auth-action="sign-up">
+          <div class="form-group">
+            <label class="form-label" for="registerName">
+              Full Name <span class="req" aria-hidden="true">*</span>
+            </label>
+            <input
+              class="form-input"
+              type="text"
+              id="registerName"
+              name="full_name"
+              placeholder="e.g. Sarah Ahmed"
+              autocomplete="name"
+              required
+              minlength="2"
+              aria-describedby="registerNameError"
+            >
+            <div class="field-error" id="registerNameError">Please enter your full name (minimum 2 characters).</div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="registerEmail">
+              Email <span class="req" aria-hidden="true">*</span>
+            </label>
+            <input
+              class="form-input"
+              type="email"
+              id="registerEmail"
+              name="email"
+              placeholder="you@example.com"
+              autocomplete="email"
+              required
+              aria-describedby="registerEmailError"
+            >
+            <div class="field-error" id="registerEmailError">Please enter a valid email address.</div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="registerPassword">
+              Password <span class="req" aria-hidden="true">*</span>
+            </label>
+            <div class="password-field-wrap">
+              <input
+                class="form-input"
+                type="password"
+                id="registerPassword"
+                name="password"
+                placeholder="Create a strong password"
+                autocomplete="new-password"
+                required
+                minlength="8"
+                aria-describedby="registerPasswordError strengthLabel"
+              >
+              <button
+                class="password-toggle"
+                type="button"
+                id="toggleRegisterPassword"
+                aria-label="Show password"
+                aria-pressed="false"
+              >
+                <span aria-hidden="true">👁</span>
+              </button>
+            </div>
+            <div class="field-error" id="registerPasswordError">Password must meet the strength requirements below.</div>
+            <div class="strength-meter" id="strengthMeter" aria-live="polite">
+              <div class="strength-meter-track">
+                <div class="strength-meter-fill" id="strengthFill"></div>
+              </div>
+              <p class="strength-label" id="strengthLabel">
+                Strength: <span id="strengthText">—</span>
+              </p>
+              <ul class="strength-hints" id="strengthHints">
+                <li data-rule="length">At least 8 characters</li>
+                <li data-rule="upper">One uppercase letter</li>
+                <li data-rule="lower">One lowercase letter</li>
+                <li data-rule="number">One number</li>
+                <li data-rule="special">One special character (!@#$…)</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="registerConfirmPassword">
+              Confirm Password <span class="req" aria-hidden="true">*</span>
+            </label>
+            <div class="password-field-wrap">
+              <input
+                class="form-input"
+                type="password"
+                id="registerConfirmPassword"
+                name="confirm_password"
+                placeholder="Re-enter your password"
+                autocomplete="new-password"
+                required
+                aria-describedby="registerConfirmError"
+              >
+              <button
+                class="password-toggle"
+                type="button"
+                id="toggleConfirmPassword"
+                aria-label="Show confirm password"
+                aria-pressed="false"
+              >
+                <span aria-hidden="true">👁</span>
+              </button>
+            </div>
+            <div class="field-error" id="registerConfirmError">Passwords do not match.</div>
+          </div>
+
+          <label class="auth-checkbox-label" for="acceptTerms">
+            <input type="checkbox" id="acceptTerms" name="terms" required aria-describedby="termsError">
+            <span>I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a></span>
+          </label>
+          <div class="field-error" id="termsError" style="margin-top: -16px; margin-bottom: 16px;">You must accept the terms to continue.</div>
+
+          <button class="button button-primary auth-submit" type="submit" id="registerSubmitBtn">
+            <span class="btn-label">Register</span>
+            <span class="btn-spinner" aria-hidden="true"></span>
+          </button>
+        </form>
+
+        <p class="auth-switch">
+          Already have an account?<a href="login.html">Sign in</a>
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="home-container footer-bottom">
+      <p>&copy; 2026 Smart Event Management System. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/supabase-config.js"></script>
+  <script src="js/supabase-client.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      if (typeof SmartEventsAuth !== 'undefined') {
+        SmartEventsAuth.redirectIfAuthenticated('dashboard/dashboard.html');
+      }
+
+      const form = document.getElementById('registerForm');
+      const nameInput = document.getElementById('registerName');
+      const emailInput = document.getElementById('registerEmail');
+      const passwordInput = document.getElementById('registerPassword');
+      const confirmInput = document.getElementById('registerConfirmPassword');
+      const termsCheckbox = document.getElementById('acceptTerms');
+      const submitBtn = document.getElementById('registerSubmitBtn');
+      const formAlert = document.getElementById('formAlert');
+      const strengthFill = document.getElementById('strengthFill');
+      const strengthText = document.getElementById('strengthText');
+      const strengthHints = document.getElementById('strengthHints');
+
+      const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+      const PASSWORD_RULES = {
+        length: function (v) { return v.length >= 8; },
+        upper: function (v) { return /[A-Z]/.test(v); },
+        lower: function (v) { return /[a-z]/.test(v); },
+        number: function (v) { return /[0-9]/.test(v); },
+        special: function (v) { return /[^A-Za-z0-9]/.test(v); }
+      };
+
+      function showFieldError(input, errorEl, message) {
+        input.classList.add('is-invalid');
+        input.classList.remove('is-valid');
+        errorEl.textContent = message;
+        errorEl.classList.add('active');
+      }
+
+      function clearFieldError(input, errorEl) {
+        input.classList.remove('is-invalid');
+        errorEl.classList.remove('active');
+      }
+
+      function markValid(input) {
+        input.classList.remove('is-invalid');
+        input.classList.add('is-valid');
+      }
+
+      function showFormAlert(message, type) {
+        formAlert.textContent = message;
+        formAlert.classList.remove('form-alert-error', 'form-alert-success');
+        formAlert.classList.add(type === 'success' ? 'form-alert-success' : 'form-alert-error');
+        formAlert.classList.add('active');
+      }
+
+      function hideFormAlert() {
+        formAlert.textContent = '';
+        formAlert.classList.remove('active', 'form-alert-error', 'form-alert-success');
+      }
+
+      function bindPasswordToggle(buttonId, input) {
+        const btn = document.getElementById(buttonId);
+        btn.addEventListener('click', function () {
+          const isPassword = input.type === 'password';
+          input.type = isPassword ? 'text' : 'password';
+          btn.setAttribute('aria-label', isPassword ? 'Hide password' : 'Show password');
+          btn.setAttribute('aria-pressed', isPassword ? 'true' : 'false');
+        });
+      }
+
+      function getPasswordStrength(password) {
+        if (!password) {
+          return { level: '', label: '—', score: 0 };
+        }
+
+        let score = 0;
+        Object.keys(PASSWORD_RULES).forEach(function (rule) {
+          if (PASSWORD_RULES[rule](password)) score += 1;
+        });
+
+        if (score <= 2) return { level: 'weak', label: 'Weak', score: score };
+        if (score === 3) return { level: 'fair', label: 'Fair', score: score };
+        if (score === 4) return { level: 'good', label: 'Good', score: score };
+        return { level: 'strong', label: 'Strong', score: score };
+      }
+
+      function updateStrengthMeter() {
+        const password = passwordInput.value;
+        const strength = getPasswordStrength(password);
+
+        strengthFill.className = 'strength-meter-fill' + (strength.level ? ' ' + strength.level : '');
+        strengthText.textContent = strength.label;
+        strengthText.className = strength.level || '';
+
+        strengthHints.querySelectorAll('li').forEach(function (item) {
+          const rule = item.getAttribute('data-rule');
+          item.classList.toggle('met', PASSWORD_RULES[rule](password));
+        });
+      }
+
+      function isPasswordStrongEnough(password) {
+        return getPasswordStrength(password).score >= 4;
+      }
+
+      function validateName() {
+        const value = nameInput.value.trim();
+        const errorEl = document.getElementById('registerNameError');
+        if (!value || value.length < 2) {
+          showFieldError(nameInput, errorEl, 'Please enter your full name (minimum 2 characters).');
+          return false;
+        }
+        clearFieldError(nameInput, errorEl);
+        markValid(nameInput);
+        return true;
+      }
+
+      function validateEmail() {
+        const value = emailInput.value.trim();
+        const errorEl = document.getElementById('registerEmailError');
+        if (!value) {
+          showFieldError(emailInput, errorEl, 'Email is required.');
+          return false;
+        }
+        if (!EMAIL_REGEX.test(value)) {
+          showFieldError(emailInput, errorEl, 'Please enter a valid email address.');
+          return false;
+        }
+        clearFieldError(emailInput, errorEl);
+        markValid(emailInput);
+        return true;
+      }
+
+      function validatePassword() {
+        const value = passwordInput.value;
+        const errorEl = document.getElementById('registerPasswordError');
+        if (!value) {
+          showFieldError(passwordInput, errorEl, 'Password is required.');
+          return false;
+        }
+        if (!isPasswordStrongEnough(value)) {
+          showFieldError(passwordInput, errorEl, 'Use at least 8 characters with upper, lower, number, and special character.');
+          return false;
+        }
+        clearFieldError(passwordInput, errorEl);
+        markValid(passwordInput);
+        return true;
+      }
+
+      function validateConfirmPassword() {
+        const errorEl = document.getElementById('registerConfirmError');
+        if (!confirmInput.value) {
+          showFieldError(confirmInput, errorEl, 'Please confirm your password.');
+          return false;
+        }
+        if (confirmInput.value !== passwordInput.value) {
+          showFieldError(confirmInput, errorEl, 'Passwords do not match.');
+          return false;
+        }
+        clearFieldError(confirmInput, errorEl);
+        markValid(confirmInput);
+        return true;
+      }
+
+      function validateTerms() {
+        const errorEl = document.getElementById('termsError');
+        if (!termsCheckbox.checked) {
+          errorEl.classList.add('active');
+          return false;
+        }
+        errorEl.classList.remove('active');
+        return true;
+      }
+
+      function setLoading(isLoading) {
+        submitBtn.disabled = isLoading;
+        submitBtn.classList.toggle('is-loading', isLoading);
+        submitBtn.setAttribute('aria-busy', isLoading ? 'true' : 'false');
+      }
+
+      async function registerUser(payload) {
+        return await SmartEventsAuth.signUp({
+          fullName: payload.full_name,
+          email: payload.email,
+          password: payload.password
+        });
+      }
+
+      bindPasswordToggle('toggleRegisterPassword', passwordInput);
+      bindPasswordToggle('toggleConfirmPassword', confirmInput);
+
+      nameInput.addEventListener('blur', validateName);
+      nameInput.addEventListener('input', function () {
+        if (nameInput.classList.contains('is-invalid')) validateName();
+        hideFormAlert();
+      });
+
+      emailInput.addEventListener('blur', validateEmail);
+      emailInput.addEventListener('input', function () {
+        if (emailInput.classList.contains('is-invalid')) validateEmail();
+        hideFormAlert();
+      });
+
+      passwordInput.addEventListener('input', function () {
+        updateStrengthMeter();
+        if (passwordInput.classList.contains('is-invalid')) validatePassword();
+        if (confirmInput.value) validateConfirmPassword();
+        hideFormAlert();
+      });
+      passwordInput.addEventListener('blur', validatePassword);
+
+      confirmInput.addEventListener('blur', validateConfirmPassword);
+      confirmInput.addEventListener('input', function () {
+        if (confirmInput.classList.contains('is-invalid')) validateConfirmPassword();
+        hideFormAlert();
+      });
+
+      termsCheckbox.addEventListener('change', function () {
+        if (termsCheckbox.checked) {
+          document.getElementById('termsError').classList.remove('active');
+        }
+        hideFormAlert();
+      });
+
+      form.addEventListener('submit', async function (event) {
+        event.preventDefault();
+        hideFormAlert();
+
+        const checks = [
+          validateName(),
+          validateEmail(),
+          validatePassword(),
+          validateConfirmPassword(),
+          validateTerms()
+        ];
+
+        if (checks.some(function (ok) { return !ok; })) {
+          showFormAlert('Please fix the errors below before continuing.');
+          return;
+        }
+
+        const payload = {
+          full_name: nameInput.value.trim(),
+          email: emailInput.value.trim(),
+          password: passwordInput.value,
+          terms_accepted: termsCheckbox.checked
+        };
+
+        setLoading(true);
+
+        try {
+          const result = await registerUser(payload);
+
+          if (!result.success) {
+            showFormAlert(result.message || 'Registration failed. Please try again.');
+            return;
+          }
+
+          if (result.requiresEmailConfirmation) {
+            showFormAlert(
+              'Account created! A confirmation email has been sent to ' + payload.email + '. Please check your inbox and verify your email before logging in.',
+              'success'
+            );
+            form.reset();
+            updateStrengthMeter();
+            return;
+          }
+
+          if (result.session) {
+            showFormAlert('Welcome to Smart Events! Redirecting to your dashboard…', 'success');
+            setTimeout(function () {
+              window.location.href = 'dashboard/dashboard.html';
+            }, 900);
+          } else {
+            showFormAlert('Account created successfully! Redirecting to login…', 'success');
+            setTimeout(function () {
+              window.location.href = 'login.html?registered=1';
+            }, 900);
+          }
+        } catch (err) {
+          showFormAlert('Something went wrong. Please try again later.');
+          console.error('[Auth]', err);
+        } finally {
+          setLoading(false);
+        }
+      });
+
+      updateStrengthMeter();
+    })();
+  </script>
+</body>
+</html>
